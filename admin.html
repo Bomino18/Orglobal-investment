@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GBM GLOBAL - Admin</title>
+</head>
+
+<body style="background:#000;color:white;text-align:center;font-family:Arial">
+
+<h1>🛠 ADMIN PANEL</h1>
+
+<input id="pass" placeholder="Admin Password">
+<button onclick="login()">Login</button>
+
+<div id="panel" style="display:none">
+
+  <h3>Users</h3>
+  <button onclick="viewUser()">View User</button>
+
+  <h3>System Control</h3>
+  <button onclick="reset()">Reset System</button>
+
+  <div id="data"></div>
+
+</div>
+
+<br>
+<a href="index.html" style="color:lime">Go User Page</a>
+
+<script>
+
+// LOGIN
+function login(){
+  let pass = document.getElementById("pass").value;
+
+  if(pass === "1234"){
+    document.getElementById("panel").style.display = "block";
+  } else {
+    alert("Wrong password");
+  }
+}
+
+// VIEW USER
+function viewUser(){
+  let user = localStorage.getItem("user");
+  let balance = localStorage.getItem("balance");
+
+  document.getElementById("data").innerHTML =
+    "<pre>"+user+" | Balance: "+balance+"</pre>";
+}
+
+// RESET
+function reset(){
+  localStorage.clear();
+  location.reload();
+}
+
+</script>
+
+</body>
+</html>
