@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>GBM GLOBAL SYSTEM</title>
+</head>
+
+<body style="background:#111;color:white;text-align:center;font-family:Arial">
+
+<h1>🚀 GBM GLOBAL</h1>
+
+<h3 id="userInfo"></h3>
+<h2 id="balance">Balance: 0</h2>
+
+<hr>
+
+<!-- REGISTER -->
+<div>
+  <h3>Register</h3>
+  <input id="name" placeholder="Name"><br><br>
+  <input id="phone" placeholder="Phone"><br><br>
+  <button onclick="register()">Sign Up</button>
+</div>
+
+<hr>
+
+<!-- DEPOSIT -->
+<h3>💰 Deposit</h3>
+
+<select id="depositNetwork">
+  <option>M-Pesa</option>
+  <option>Tigo Pesa</option>
+  <option>Airtel Money</option>
+  <option>HaloPesa</option>
+  <option>TTCL</option>
+  <option>Zantel</option>
+</select><br><br>
+
+<input id="depositPhone" placeholder="Phone Number"><br><br>
+<input id="depositAmount" placeholder="Amount"><br><br>
+<input id="depositPass" placeholder="Password"><br><br>
+
+<button onclick="deposit()">Deposit</button>
+
+<hr>
+
+<!-- WITHDRAW -->
+<h3>🏧 Withdraw</h3>
+
+<select id="withdrawNetwork">
+  <option>M-Pesa</option>
+  <option>Tigo Pesa</option>
+  <option>Airtel Money</option>
+  <option>HaloPesa</option>
+  <option>TTCL</option>
+  <option>Zantel</option>
+</select><br><br>
+
+<input id="withdrawPhone" placeholder="Phone Number"><br><br>
+<input id="withdrawAmount" placeholder="Amount"><br><br>
+<input id="withdrawPass" placeholder="Password"><br><br>
+
+<button onclick="withdraw()">Withdraw</button>
+
+<hr>
+
+<!-- TASKS -->
+<h3>Tasks</h3>
+<div id="tasks"></div>
+
+<hr>
+
+<a href="admin.html" style="color:lime">Go Admin Panel</a>
+
+<script>
+
+let user = JSON.parse(localStorage.getItem("user")) || null;
+let balance = Number(localStorage.getItem("balance")) || 0;
+let done = JSON.parse(localStorage.getItem("done")) || [];
+
+const tasks = [
+  { id:1, title:"Watch Ad", reward:500 },
+  { id:2, title:"Like Post", reward:300 },
+  { id:3, title:"Daily Login", reward:200 }
+];
+
+// REGISTER
+function register(){
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+
+  user = {name, phone};
+
+  localStorage.setItem("user", JSON.stringify(user));
+
+  render();
+}
+
+// DEPOSIT (FAKE)
+function deposit(){
+  let amount = Number(document.getElementById("depositAmount").value);
+  let pass = document.getElementById("depositPass").value;
+
+  if(pass !== "1234"){
+    alert("Wrong password");
+    return;
+  }
+
+  balance += amount;
+
+  localStorage.setItem("balance", balance);
+
+  alert("Deposit successful (FAKE)");
+
+  render();
+}
+
+// WITHDRAW (FAKE)
+function withdraw(){
+  let amount = Number(document.getElementById("withdrawAmount").value);
+  let pass = document.getElementById("withdrawPass").value;
+
+  if(pass !== "1234"){
+    alert("Wrong password");
+    return;
+  }
+
+  if(amount > balance){
+    alert("Insufficient balance");
+    return;
+  }
+
+  balance -= amount;
+
+  localStorage.setItem("balance", balance);
+
+  alert("Withdrawal successful (FAKE)");
+
+  render();
+}
+
+// COMPLETE TASK (NO REPEAT)
+function complete(id, reward){
+
+  if(done.includes(id)){
+    alert("Already done!");
+    return;
+  }
+
+  balance += reward;
+  done.push(id);
+
+  localStorage.setItem("balance", balance);
+  localStorage.setItem("done", JSON.stringify(done));
+
+  render();
+}
+
+// RENDER
+function render(){
+
+  if(user){
+    document.getElementById("userInfo").innerText =
+      user.name + " | " + user.phone;
+  }
+
+  document.getElementById("balance").innerText =
+    "Balance: " + balance;
+
+  let html = "";
+
+  tasks.forEach(t=>{
+    let disabled = done.includes(t.id) ? "disabled" : "";
+
+    html += `
+      <div style="border:1px solid #444;margin:10px;padding:10px">
+        <p>${t.title} - ${t.reward}</p>
+        <button ${disabled} onclick="complete(${t.id},${t.reward})">
+          ${disabled ? "Done" : "Complete"}
+        </button>
+      </div>
+    `;
+  });
+
+  document.getElementById("tasks").innerHTML = html;
+}
+
+render();
+
+</script>
+
+</body>
+</html>
